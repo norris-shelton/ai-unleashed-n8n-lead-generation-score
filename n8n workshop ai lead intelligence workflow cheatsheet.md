@@ -1,4 +1,5 @@
-![][image1]
+
+<img width="762" height="722" alt="image" src="https://github.com/user-attachments/assets/00817666-bf58-4378-b2eb-5bfef5ef4a9e" />
 
 COPY EVERYTHING BELOW AND PASTE TO N8N
 
