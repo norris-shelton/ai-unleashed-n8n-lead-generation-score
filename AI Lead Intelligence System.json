@@ -1,0 +1,680 @@
+{
+  "name": "AI Lead Intelligence System",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🚀 STEP 1: Lead Capture Form\n\n**What this does:** Creates a hosted form that captures qualified lead information. n8n hosts this for you!\n\n**Why these fields:**\n- Role + Team Size = Identifies decision-makers\n- Industry = Enables industry-specific AI insights\n- Biggest Challenge = Pre-qualifies the pain point\n- Budget + Timeline = Qualifies urgency & fit\n\n**How to test:**\n1. Click 'Test step' button\n2. Click the Form URL that appears\n3. Fill in test data and submit\n4. Watch the data flow through!\n\n**Outputs to next node:**\n```\n{{ $json.Name }}\n{{ $json.Email }}\n{{ $json.Company }}\n{{ $json.Role }}\n{{ $json['Team Size'] }}\n{{ $json.Industry }}\n{{ $json['Biggest Challenge'] }}\n{{ $json['Budget Range'] }}\n{{ $json.Timeline }}\n{{ $json['Tell Us More'] }}\n```",
+        "height": 580,
+        "width": 320,
+        "color": 4
+      },
+      "id": "9cb918e5-057f-4805-bca2-1cad352402a0",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🤖 STEP 2: AI Lead Intelligence\n\n**What this does:** Sends lead data to AI for deep analysis. Returns structured intelligence.\n\n**Setup:**\n1. Click 'Create new credential'\n2. Paste your OpenAI API key\n3. Model: `gpt-4o-mini` (fast + cheap!)\n4. Enable 'Output as JSON'\n\n**Cost:** ~£0.01-0.03 per lead\n\n**AI returns:**\n- Lead Score (1-100)\n- Temperature: HOT/WARM/COLD\n- Tier: ENTERPRISE/MID-MARKET/SMB\n- Priority: P1/P2/P3\n- Buying Signals & Risk Factors\n- Recommended Solutions + pricing\n- Personalised Email Opener\n- 3 Discovery Questions\n- Response Time Deadline\n\n**⚠️ IMPORTANT:**\nUse `{{ $json.Name }}` NOT `{{ $json.body }}`\nForm Trigger outputs field names directly!",
+        "height": 560,
+        "width": 320,
+        "color": 6
+      },
+      "id": "a864e6f7-3d68-4335-a544-7f0c099b266f",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 📊 STEP 3: Save to Google Sheets\n\n**What this does:** Saves all lead data + AI analysis to a spreadsheet.\n\n**Setup:**\n1. Create a new Google Sheet\n2. Name it 'Lead Intelligence Dashboard'\n3. Add these columns in Row 1:\n\n```\nTimestamp | Name | Email | Company | Role | Team_Size | Industry | Challenge | Budget | Timeline | Details | Lead_Score | Temperature | Tier | Priority | Approach | Response_By | Summary | Opener\n```\n\n4. Click 'Create credential' in n8n\n5. Sign in with Google\n6. Select your spreadsheet\n\n**Pro tip:** Use `$('Lead Form')` to reference form data directly - more reliable!\n\n**Common issues:**\n- 'Column not found' = Check spelling\n- 'Auth failed' = Re-connect Google",
+        "height": 520,
+        "width": 320,
+        "color": 3
+      },
+      "id": "79e27099-fac5-47e9-8b84-4d7ab7bf169a",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        464,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 💬 STEP 4: Slack Sales Alert\n\n**What this does:** Sends formatted alert to your sales team.\n\n**Setup:**\n1. Click 'Create credential'\n2. Connect Slack workspace (OAuth)\n3. Select channel: #leads or #sales\n\n**What your team sees:**\n```\n🔥 P1 HOT LEAD | Score: 87/100\n\n👤 Sarah Chen • Founder / CEO\n🏢 TechStart • 11-50 • SaaS\n📧 sarah@techstart.io\n\n💰 Budget: £2,000-5,000/month\n⏰ Timeline: This month\n😫 Challenge: Leads falling through\n\n🤖 AI INTELLIGENCE\n📊 Score Breakdown...\n✅ Buying Signals...\n📝 Email Opener...\n🎤 Discovery Questions...\n\n⚡ FAST_TRACK | ⏱️ 1 hour\n```\n\n**Temperature guide:**\n- 🔥 HOT (75+) = 1 hour response\n- 🌡️ WARM (50-74) = 4 hours\n- ❄️ COLD (<50) = 24 hours",
+        "height": 580,
+        "width": 320,
+        "color": 2
+      },
+      "id": "7a2191a7-4eac-4e31-b079-dc38269c4803",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        768,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 🎯 AI Lead Intelligence System\n\n**Built at:** AI Unleashed Intensive - Cancun 2025\n**Led by:** Hayley | allin1.app\n\n**This workflow:**\n1. 📝 Captures qualified leads via smart form\n2. 🤖 AI scores & analyses each lead (1-100)\n3. 📊 Logs everything to Google Sheets\n4. 💬 Alerts sales team in Slack with ready-to-use content\n\n**Time saved:** 15-20 mins per lead\n**ROI:** Faster response = higher close rate\n\n---\n\n**🔥 HOT TIP:** After the workshop, duplicate this and customise for:\n- Customer support tickets\n- Job applications\n- Partner enquiries\n- Event registrations",
+        "height": 380,
+        "width": 500,
+        "color": 5
+      },
+      "id": "a92332c3-52ac-49bb-9662-448467e12a3d",
+      "name": "Sticky Note Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "path": "296c99e5-1f6b-45fe-99a3-b80e0e1c487b",
+        "formTitle": "Let's Start a Conversation",
+        "formDescription": "Tell us about your business and we'll show you exactly how automation can help. Takes 2 minutes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Your full name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "work@company.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "placeholder": "Your company name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Role",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Founder / CEO"
+                  },
+                  {
+                    "option": "Operations / COO"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "Sales"
+                  },
+                  {
+                    "option": "IT / Technology"
+                  },
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "HR / People"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Team Size",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Just me (solopreneur)"
+                  },
+                  {
+                    "option": "2-10 employees"
+                  },
+                  {
+                    "option": "11-50 employees"
+                  },
+                  {
+                    "option": "51-200 employees"
+                  },
+                  {
+                    "option": "200+ employees"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Industry",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Agency / Consulting"
+                  },
+                  {
+                    "option": "E-commerce / Retail"
+                  },
+                  {
+                    "option": "SaaS / Technology"
+                  },
+                  {
+                    "option": "Professional Services"
+                  },
+                  {
+                    "option": "Healthcare"
+                  },
+                  {
+                    "option": "Finance / Insurance"
+                  },
+                  {
+                    "option": "Real Estate"
+                  },
+                  {
+                    "option": "Education"
+                  },
+                  {
+                    "option": "Manufacturing"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Biggest Challenge",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Too much manual data entry"
+                  },
+                  {
+                    "option": "Leads falling through the cracks"
+                  },
+                  {
+                    "option": "Slow response times to customers"
+                  },
+                  {
+                    "option": "Team spending too much time on repetitive tasks"
+                  },
+                  {
+                    "option": "Disconnected tools and systems"
+                  },
+                  {
+                    "option": "Scaling without hiring more people"
+                  },
+                  {
+                    "option": "Reporting and visibility"
+                  },
+                  {
+                    "option": "Something else"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Budget Range",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Just exploring (no budget yet)"
+                  },
+                  {
+                    "option": "£500-2,000/month"
+                  },
+                  {
+                    "option": "£2,000-5,000/month"
+                  },
+                  {
+                    "option": "£5,000+/month"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Timeline",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Urgent - need help this week"
+                  },
+                  {
+                    "option": "This month"
+                  },
+                  {
+                    "option": "Next quarter"
+                  },
+                  {
+                    "option": "Just researching for now"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Tell Us More",
+              "fieldType": "textarea",
+              "placeholder": "What processes are eating up your time? What would you automate if you could? The more detail, the better we can help..."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d95ea453-83b4-4dfd-a760-ff1c22e8c6ce",
+      "name": "Lead Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        1088
+      ],
+      "webhookId": "296c99e5-1f6b-45fe-99a3-b80e0e1c487b"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "CHATGPT-4O-LATEST"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "==You are an expert sales intelligence analyst for a premium AI automation agency. Your job is to analyse incoming leads and provide actionable intelligence that helps the sales team close deals.\n\n## LEAD DATA\n- **Name:** {{ $json.Name }}\n- **Email:** {{ $json.Email }}\n- **Company:** {{ $json.Company }}\n- **Role:** {{ $json.Role }}\n- **Team Size:** {{ $json['Team Size'] }}\n- **Industry:** {{ $json.Industry }}\n- **Biggest Challenge:** {{ $json['Biggest Challenge'] }}\n- **Budget:** {{ $json['Budget Range'] || 'Not specified' }}\n- **Timeline:** {{ $json.Timeline }}\n- **Additional Context:** {{ $json['Tell Us More'] || 'None provided' }}\n\n## YOUR ANALYSIS\n\nAnalyse this lead and return a JSON object with the following structure:\n\n{\n  \"lead_score\": <1-100>,\n  \"score_breakdown\": {\n    \"budget_fit\": <1-25>,\n    \"timeline_urgency\": <1-25>,\n    \"decision_maker\": <1-25>,\n    \"problem_clarity\": <1-25>\n  },\n  \"lead_temperature\": \"<HOT|WARM|COLD>\",\n  \"lead_tier\": \"<ENTERPRISE|MID-MARKET|SMB|STARTUP>\",\n  \"buying_signals\": [\"<signal 1>\", \"<signal 2>\"],\n  \"risk_factors\": [\"<risk 1>\", \"<risk 2>\"],\n  \"recommended_approach\": \"<FAST_TRACK|STANDARD|NURTURE>\",\n  \"ideal_solutions\": [\n    {\n      \"solution\": \"<solution name>\",\n      \"why\": \"<1 sentence why this fits>\",\n      \"estimated_value\": \"<£X,XXX/month>\"\n    }\n  ],\n  \"personalised_opener\": \"<A compelling, personalised first line for the sales email that references their specific challenge>\",\n  \"discovery_questions\": [\n    \"<Smart question 1 to ask on the call>\",\n    \"<Smart question 2>\",\n    \"<Smart question 3>\"\n  ],\n  \"competitor_watch\": \"<Any competitors they might be considering based on their profile>\",\n  \"one_line_summary\": \"<Executive summary in 1 sentence>\",\n  \"recommended_response_time\": \"<X hours>\",\n  \"assigned_priority\": \"<P1|P2|P3>\"\n}\n\n## SCORING CRITERIA\n\n**Budget Fit (1-25):**\n- £5,000+/month = 25\n- £2,000-5,000/month = 20\n- £500-2,000/month = 12\n- Just exploring = 5\n- Not specified = 8\n\n**Timeline Urgency (1-25):**\n- Urgent/this week = 25\n- This month = 20\n- Next quarter = 10\n- Just researching = 5\n\n**Decision Maker (1-25):**\n- Founder/CEO = 25\n- C-Suite/Director = 22\n- Manager with budget authority = 15\n- Individual contributor = 8\n\n**Problem Clarity (1-25):**\n- Specific pain point + additional context = 25\n- Specific pain point, no context = 18\n- Vague challenge = 10\n- No clear problem = 5\n\n## TEMPERATURE THRESHOLDS\n- HOT: Score 75+ OR (urgent timeline + budget confirmed)\n- WARM: Score 50-74\n- COLD: Score below 50\n\n## RESPONSE TIME RULES\n- HOT leads: Respond within 1 hour\n- WARM leads: Respond within 4 hours\n- COLD leads: Respond within 24 hours\n\nRespond ONLY with the JSON object, no additional text.\n"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "id": "f00dc6b7-ffd1-4e80-922c-dab2a7c56506",
+      "name": "AI Lead Intelligence",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [
+        288,
+        1088
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "AcwRZha2sIobc0a4",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1B5T-S4d_Q_dwK09-GeeDZpNrIY4ZrFXjchpFI8ayE0A",
+          "mode": "list",
+          "cachedResultName": "Nosh LEAD INTELLIGENCE DASHBAORD",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1B5T-S4d_Q_dwK09-GeeDZpNrIY4ZrFXjchpFI8ayE0A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1225913534,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1B5T-S4d_Q_dwK09-GeeDZpNrIY4ZrFXjchpFI8ayE0A/edit#gid=1225913534"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Lead Form').item.json.Name }}",
+            "Timestamp": "={{$now.format('yyyy-MM-dd HH:mm:ss')}}",
+            "Email": "={{ $('Lead Form').item.json.Email }}",
+            "Company": "={{ $('Lead Form').item.json.Company }}",
+            "Role": "={{ $('Lead Form').item.json.Role }}",
+            "Team_Size": "={{ $('Lead Form').item.json['Team Size'] }}",
+            "Industry": "={{ $('Lead Form').item.json.Industry }}",
+            "Challenge": "={{ $('Lead Form').item.json['Biggest Challenge'] }}",
+            "Budget": "={{ $('Lead Form').item.json['Budget Range'] }}",
+            "Timeline": "={{ $('Lead Form').item.json.Timeline }}",
+            "Lead_Score": "={{ $json.message.content.lead_score }}",
+            "Temperature": "={{ $json.message.content.lead_temperature }}",
+            "Tier": "={{ $json.message.content.lead_tier }}",
+            "logprobs": "={{ $json.logprobs }}",
+            "finish_reason": "={{ $json.finish_reason }}",
+            "index": "={{ $json.index }}",
+            "message": "={{ $json.message }}",
+            "Priority": "={{ $json.message.content.assigned_priority }}",
+            "Approach": "={{ $json.message.content.recommended_approach }}",
+            "Response_By": "={{ $json.message.content.recommended_response_time }}",
+            "Summary": "={{ $json.message.content.one_line_summary }}",
+            "Opener": "={{ $json.message.content.personalised_opener }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Team_Size",
+              "displayName": "Team_Size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Challenge",
+              "displayName": "Challenge",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Details",
+              "displayName": "Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead_Score",
+              "displayName": "Lead_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Temperature",
+              "displayName": "Temperature",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tier",
+              "displayName": "Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Approach",
+              "displayName": "Approach",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Response_By",
+              "displayName": "Response_By",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Opener",
+              "displayName": "Opener",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "logprobs",
+              "displayName": "logprobs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "finish_reason",
+              "displayName": "finish_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "3bb9df63-0267-42f1-a3df-9454260a2b49",
+      "name": "Lead Database",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        576,
+        1088
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2KMsOnZjdNhJyDIF",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AC4QN1K6D",
+          "mode": "list",
+          "cachedResultName": "ai-unleashed"
+        },
+        "text": "={{ $json.message.content.lead_temperature === 'HOT' ? '🔥' : $json.message.content.lead_temperature === 'WARM' ? '🌡️' : '❄️' }} *{{ $json.message.content.assigned_priority }} {{ $json.message.content.lead_temperature }} LEAD*  |  Score: *{{ $json.message.content.lead_score }}/100*\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n👤 *{{ $('Lead Form').item.json.Name }}*  •  {{ $('Lead Form').item.json.Role }}\n🏢 {{ $('Lead Form').item.json.Company }}  •  {{ $('Lead Form').item.json['Team Size'] }}  •  {{ $('Lead Form').item.json.Industry }}\n📧 {{ $('Lead Form').item.json.Email }}\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n💰 *Budget:* {{ $('Lead Form').item.json['Budget Range'] || 'Not specified' }}\n⏰ *Timeline:* {{ $('Lead Form').item.json.Timeline }}\n😫 *Challenge:* {{ $('Lead Form').item.json['Biggest Challenge'] }}\n\n{{ $('Lead Form').item.json['Tell Us More'] ? '💬 *More context:*\\n> ' + $('Lead Form').item.json['Tell Us More'] : '' }}\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n🤖 *AI INTELLIGENCE*\n\n📊 *Score Breakdown:*\n• Budget Fit: {{ $json.message.content.score_breakdown.budget_fit }}/25\n• Timeline Urgency: {{ $json.message.content.score_breakdown.timeline_urgency }}/25\n• Decision Maker: {{ $json.message.content.score_breakdown.decision_maker }}/25\n• Problem Clarity: {{ $json.message.content.score_breakdown.problem_clarity }}/25\n\n✅ *Buying Signals:* {{ $json.message.content.buying_signals.join(', ') }}\n⚠️ *Risk Factors:* {{ $json.message.content.risk_factors.join(', ') }}\n\n🎯 *Recommended Solutions:*\n{{ $json.message.content.ideal_solutions.map(s => '• ' + s.solution + ' (' + s.estimated_value + ') - ' + s.why).join('\\n') }}\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n📝 *READY-TO-USE EMAIL OPENER:*\n> {{ $json.message.content.personalised_opener }}\n\n🎤 *DISCOVERY QUESTIONS:*\n{{ $json.message.content.discovery_questions.map((q, i) => (i+1) + '. ' + q).join('\\n') }}\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚡ *ACTION:* {{ $json.message.content.recommended_approach }} approach  |  ⏱️ *Respond within:* {{ $json.message.content.recommended_response_time }}",
+        "otherOptions": {}
+      },
+      "id": "81bac720-99d7-4c5f-9bad-db413ae8a431",
+      "name": "Sales Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        1088
+      ],
+      "webhookId": "e13aa1e6-90ad-440a-baba-85f8a54cb4d0",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "Eatzbcl7A6rbP21J",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Lead Form": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Intelligence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Intelligence": {
+      "main": [
+        [
+          {
+            "node": "Lead Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Database": {
+      "main": [
+        [
+          {
+            "node": "Sales Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "0367f06f-1815-408f-9933-7b722fb01548",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f8ebd12386cc2ece191e02db4834282e9b8d216c5bf368620bad91b6caac119"
+  },
+  "id": "T1Zy--8dhexNKAAuGz-qu",
+  "tags": []
+}
